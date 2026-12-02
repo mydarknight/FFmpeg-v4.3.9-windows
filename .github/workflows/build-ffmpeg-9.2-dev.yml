@@ -34,9 +34,9 @@ jobs:
             ninja-build clang python3-pip python3-setuptools python3-wheel \
             python-is-python3
 
-      - name: Show screenfetch
+      - name: Show screenfetch and fix mpg123
         run: |
-          sudo apt-get install screenfetch -y
+          sudo apt-get install screenfetch libltdl-dev -y
           screenfetch
 
       - name: Setup Build Helper Script
