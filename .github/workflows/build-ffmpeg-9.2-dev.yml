@@ -49,25 +49,34 @@ jobs:
           # sed -i 's/--enable-vulkan//g' cross_compile_ffmpeg.sh
           # sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
 
-          # 2. [b] 移除 FFmpeg 9.1+ 不支持或在旧交叉环境报错的新增选项
+          # 2. [b] 移除 FFmpeg 9.1+ 不支持的选项，并增加N卡插帧功能
+          # [2-1] FFmpeg 9.1+ 不再支持 --enable-opengl
           sed -i 's/--enable-opengl//g' cross_compile_ffmpeg.sh
-          # 临时修复 ffmpeg-windows-build-helpers/issues #778
+          # [2-2] 临时修复 ffmpeg-windows-build-helpers/issues #778 (amd amf 录屏)
           sed -i "s@cd \$output_dir@cd \$output_dir\n    rm timeapi_fix.patch@" cross_compile_ffmpeg.sh
           sed -i "s@cd \$output_dir@cd \$output_dir\n    patch -p1 < timeapi_fix.patch@" cross_compile_ffmpeg.sh
           sed -i "s@cd \$output_dir@cd \$output_dir\n    wget -t 3 https://github.com/user-attachments/files/25812537/timeapi_fix.patch@" cross_compile_ffmpeg.sh
-          # 9.2 需要先回撤 avfilter/vsrc_amf: drop WINMMAPI from function pointer typedefs (n9.2-dev ... n9.1) 才能打补丁
+          # 注意 FFmpeg 9.2+ 需要先回撤 avfilter/vsrc_amf: drop WINMMAPI from function pointer typedefs (n9.2-dev ... n9.1) 才能打amf补丁
           sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c22a84c655c9bb11c82c232a5bd9b2f994a57fcc/' cross_compile_ffmpeg.sh
           sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
           sed -i 's/cd $output_dir/cd $output_dir\n    git config user.email "you@example.com"/' cross_compile_ffmpeg.sh
-          # 临时修复 aom-av1 错误
+          # [2-3] 临时修复 aom-av1 错误
           # 暂时不再编译 libaom，因为 svtav1 就可以了
           sed -i 's/--enable-libaom//g' cross_compile_ffmpeg.sh
           sed -i 's/  build_libaom/  # build_libaom/g' cross_compile_ffmpeg.sh
+          # [2-4] 安装 spirv_compiler 和 headers (fruc_vulkan 滤镜需要)
+          sudo apt-get update
+          sudo apt-get install glslang-tools -y
+          sed -i 's@Vulkan-Headers.git@SPIRV-Headers.git@' cross_compile_ffmpeg.sh
+          sed -i 's@Vulkan-Headers_git@SPIRV-Headers_git@' cross_compile_ffmpeg.sh
+          sed -i 's@build_vulkan() {@build_vulkan() {\n  do_git_checkout https://github.com/KhronosGroup/Vulkan-Headers.git\n  cd Vulkan-Headers_git\n    do_cmake_and_install "-DCMAKE_BUILD_TYPE=Release"\n  cd ..\n@' cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
+          # [a] 4.4 only 仅回退
           # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
           # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
           # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.email "you@example.com"/' cross_compile_ffmpeg.sh
+          # [b] 各版本通用
           sed -i "s@cd \$output_dir@cd \$output_dir\n    sed -i 's/use_editlist != 0/use_editlist == 9/' libavformat/movenc.c@" cross_compile_ffmpeg.sh
 
           # 4. 修复 git.savannah.gnu.org HTTP 502 (临时用archive顶上)
