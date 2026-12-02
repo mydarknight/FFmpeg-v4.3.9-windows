@@ -52,7 +52,9 @@ jobs:
           # 2. [b] 移除 FFmpeg 9.1+ 不支持或在旧交叉环境报错的新增选项
           sed -i 's/--enable-opengl//g' cross_compile_ffmpeg.sh
           # 临时修复 ffmpeg-windows-build-helpers/issues #778
-          sed -i "s@cd \$output_dir@cd \$output_dir\n    apply_patch https://github.com/user-attachments/files/25812537/timeapi_fix.patch -p1@" cross_compile_ffmpeg.sh
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    rm timeapi_fix.patch@" cross_compile_ffmpeg.sh
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    patch -p1 < timeapi_fix.patch@" cross_compile_ffmpeg.sh
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    wget -t 3 https://github.com/user-attachments/files/25812537/timeapi_fix.patch@" cross_compile_ffmpeg.sh
           # 9.2 需要先回撤 avfilter/vsrc_amf: drop WINMMAPI from function pointer typedefs (n9.2-dev ... n9.1) 才能打补丁
           sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c22a84c655c9bb11c82c232a5bd9b2f994a57fcc/' cross_compile_ffmpeg.sh
           sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
