@@ -53,6 +53,7 @@ jobs:
           # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
           # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
           # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.email "you@example.com"/' cross_compile_ffmpeg.sh
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    sed -i 's/use_editlist != 0/use_editlist != 9/' libavformat/movenc.c@" cross_compile_ffmpeg.sh
 
           # 4. 修复 git.savannah.gnu.org HTTP 502 (临时用archive顶上)
           sed -i 's@http://git.savannah.gnu.org/gitweb@http://web.archive.org/web/20260822184058im_/https://gitweb.git.savannah.gnu.org/gitweb@' patches/mingw-w64-build-r22.local
