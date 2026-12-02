@@ -66,7 +66,7 @@ jobs:
           sed -i 's/  build_libaom/  # build_libaom/g' cross_compile_ffmpeg.sh
           # [2-4] 安装 spirv_compiler 和 headers (fruc_vulkan 滤镜需要)
           sudo apt-get update
-          sudo apt-get install glslang-tools -y
+          sudo apt-get install glslang-tools glslc -y
           # 注意"."代表任何字符，必须转义，否则也会将"_"替换为"."！
           sed -i 's@Vulkan-Headers\.git@SPIRV-Headers.git@' cross_compile_ffmpeg.sh
           sed -i 's@Vulkan-Headers_git@SPIRV-Headers_git@' cross_compile_ffmpeg.sh
@@ -118,6 +118,18 @@ jobs:
           SRC_DIR=$(find build-helpers/sandbox/win64 -maxdepth 1 -type d -name "ffmpeg_git_*" | head -n 1)
           
           echo "Found source directory: $SRC_DIR"
+          
+          # 精准拷贝主程序，排除 *_g.exe (调试版) 以及其他依赖库的测试 exe
+          for bin in ffmpeg ffprobe ffplay; do
+            if [ -f "$SRC_DIR/$bin.exe" ]; then
+              cp "$SRC_DIR/$bin.exe" output/
+            fi
+          done
+
+          # 复制 ffbuild/config.log
+          if [ -f "$SRC_DIR/ffbuild/config.log" ]; then
+            cp "$SRC_DIR/ffbuild/config.log" output/
+          fi
           
           # 精准拷贝主程序，排除 *_g.exe (调试版) 以及其他依赖库的测试 exe
           for bin in ffmpeg ffprobe ffplay; do
