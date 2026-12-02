@@ -42,12 +42,15 @@ jobs:
           # 1. 兼容修复 aom 仓储 CMake 路径变更
           sed -i 's|\.\./build/cmake/toolchains|\.\./cmake/toolchains|g' cross_compile_ffmpeg.sh || true
 
-          # 2. 移除 FFmpeg 4.3 不支持或在旧交叉环境报错的新增选项
+          # 2. [a] 移除 FFmpeg 4.3 / 4.4 不支持或在旧交叉环境报错的新增选项
           # sed -i 's/--enable-libaribcaption//g' cross_compile_ffmpeg.sh
           # sed -i 's/--enable-filter=drawtext//g' cross_compile_ffmpeg.sh
           # sed -i 's/--enable-libharfbuzz//g' cross_compile_ffmpeg.sh
-          # sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
           # sed -i 's/--enable-vulkan//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
+
+          # 2. [b] 移除 FFmpeg 9.x 不支持或在旧交叉环境报错的新增选项
+          sed -i 's/--enable-opengl//g' cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
           # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
