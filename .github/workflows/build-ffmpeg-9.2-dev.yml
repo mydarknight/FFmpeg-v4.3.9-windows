@@ -1,4 +1,4 @@
-name: Build FFmpeg 4.4.8 Windows x64
+name: Build FFmpeg 9.2-dev Windows x64
 
 on:
   workflow_dispatch: # 支持在 GitHub Actions 页面手动点击运行
@@ -43,16 +43,16 @@ jobs:
           sed -i 's|\.\./build/cmake/toolchains|\.\./cmake/toolchains|g' cross_compile_ffmpeg.sh || true
 
           # 2. 移除 FFmpeg 4.3 不支持或在旧交叉环境报错的新增选项
-          sed -i 's/--enable-libaribcaption//g' cross_compile_ffmpeg.sh
-          sed -i 's/--enable-filter=drawtext//g' cross_compile_ffmpeg.sh
-          sed -i 's/--enable-libharfbuzz//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-libaribcaption//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-filter=drawtext//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-libharfbuzz//g' cross_compile_ffmpeg.sh
           # sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
-          sed -i 's/--enable-vulkan//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-vulkan//g' cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
-          sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
-          sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
-          sed -i 's/cd $output_dir/cd $output_dir\n    git config user.email "you@example.com"/' cross_compile_ffmpeg.sh
+          # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
+          # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.name "Your Name"/' cross_compile_ffmpeg.sh
+          # sed -i 's/cd $output_dir/cd $output_dir\n    git config user.email "you@example.com"/' cross_compile_ffmpeg.sh
 
           # 4. 修复 git.savannah.gnu.org HTTP 502 (临时用archive顶上)
           sed -i 's@http://git.savannah.gnu.org/gitweb@http://web.archive.org/web/20260822184058im_/https://gitweb.git.savannah.gnu.org/gitweb@' patches/mingw-w64-build-r22.local
@@ -65,7 +65,7 @@ jobs:
         run: |
           # 参数说明：
           # --compiler-flavors=win64          : 目标架构为 Windows 64-bit
-          # --ffmpeg-git-checkout-version=... : 锁定为官方 tag n4.4.8
+          # --ffmpeg-git-checkout-version=... : 锁定为官方 tag n9.2-dev
           # --build-ffmpeg-static=y           : 生成独立的静态单文件 exe
           # --build-ffmpeg-shared=n           : 禁用 DLL 动态链接
           # --enable-gpl=y                    : 启用 GPL 编码器（x264, x265, xvid）
@@ -76,7 +76,7 @@ jobs:
           
           ./cross_compile_ffmpeg.sh \
             --compiler-flavors=win64 \
-            --ffmpeg-git-checkout-version=n4.4.8 \
+            --ffmpeg-git-checkout-version=n9.2-dev \
             --build-ffmpeg-static=y \
             --build-ffmpeg-shared=n \
             --enable-gpl=y \
@@ -113,6 +113,6 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ffmpeg-4.4.8-win64-static
+          name: ffmpeg-9.2-dev-win64-static
           path: output/
           retention-days: 90
