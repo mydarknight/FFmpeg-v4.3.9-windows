@@ -52,8 +52,7 @@ jobs:
           # 2. [b] 移除 FFmpeg 9.x 不支持或在旧交叉环境报错的新增选项
           sed -i 's/--enable-opengl//g' cross_compile_ffmpeg.sh
           # 临时修复 ffmpeg-windows-build-helpers/issues #778
-          wget -t 3 https://github.com/user-attachments/files/25812537/timeapi_fix.patch
-          sed -i "s@cd \$output_dir@cd \$output_dir\n    apply_patch file://\$output_dir/timeapi_fix.patch -p1@" cross_compile_ffmpeg.sh
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    apply_patch https://github.com/user-attachments/files/25812537/timeapi_fix.patch -p1@" cross_compile_ffmpeg.sh
           # 临时修复 aom-av1 错误
           # 暂时不再编译 libaom，因为 svtav1 就可以了
           sed -i 's/--enable-libaom//g' cross_compile_ffmpeg.sh
