@@ -37,6 +37,8 @@ jobs:
       - name: Show fastfetch
         run: |
           sudo apt-get update
+          sudo add-apt-repository ppa:zhangsongcui3371/fastfetch -y
+          sudo apt-get update
           sudo apt-get install fastfetch -y
           fastfatch
 
