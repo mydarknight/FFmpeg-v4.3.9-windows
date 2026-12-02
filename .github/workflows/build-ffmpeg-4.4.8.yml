@@ -46,7 +46,7 @@ jobs:
           sed -i 's/--enable-libaribcaption//g' cross_compile_ffmpeg.sh
           sed -i 's/--enable-filter=drawtext//g' cross_compile_ffmpeg.sh
           sed -i 's/--enable-libharfbuzz//g' cross_compile_ffmpeg.sh
-          sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
+          # sed -i 's/--enable-libsvtav1//g' cross_compile_ffmpeg.sh
           sed -i 's/--enable-vulkan//g' cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
