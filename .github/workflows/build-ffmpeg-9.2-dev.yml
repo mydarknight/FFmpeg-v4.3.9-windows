@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     name: Build FFmpeg Static Binaries
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 360 # GitHub 免费 runner 最长运行时间为 6 小时
 
     steps:
@@ -33,6 +33,12 @@ jobs:
             nasm gperf autogen bzip2 autoconf-archive p7zip-full meson \
             ninja-build clang python3-pip python3-setuptools python3-wheel \
             python-is-python3
+
+      - name: Show fastfetch
+        run: |
+          sudo apt-get update
+          sudo apt-get install fastfetch -y
+          fastfatch
 
       - name: Setup Build Helper Script
         run: |
