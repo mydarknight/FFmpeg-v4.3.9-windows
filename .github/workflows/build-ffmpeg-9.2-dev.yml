@@ -51,6 +51,9 @@ jobs:
 
           # 2. [b] 移除 FFmpeg 9.x 不支持或在旧交叉环境报错的新增选项
           sed -i 's/--enable-opengl//g' cross_compile_ffmpeg.sh
+          # 临时修复 ffmpeg-windows-build-helpers/issues #778
+          wget -t 3 https://github.com/user-attachments/files/25812537/timeapi_fix.patch
+          sed -i "s@cd \$output_dir@cd \$output_dir\n    apply_patch file://\$output_dir/timeapi_fix.patch -p1@" cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
           # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
