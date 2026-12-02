@@ -54,6 +54,10 @@ jobs:
           # 临时修复 ffmpeg-windows-build-helpers/issues #778
           wget -t 3 https://github.com/user-attachments/files/25812537/timeapi_fix.patch
           sed -i "s@cd \$output_dir@cd \$output_dir\n    apply_patch file://\$output_dir/timeapi_fix.patch -p1@" cross_compile_ffmpeg.sh
+          # 临时修复 aom-av1 错误
+          # 暂时不再编译 libaom，因为 svtav1 就可以了
+          sed -i 's/--enable-libaom//g' cross_compile_ffmpeg.sh
+          sed -i 's/  build_libaom/  # build_libaom/g' cross_compile_ffmpeg.sh
 
           # 3. 回滚 movenc: Present durations in mvhd/tkhd/mdhd as they are after edits
           # sed -i 's/cd $output_dir/cd $output_dir\n    git revert --no-edit c2424b1f35a1c6c06f1f9fe5f77a7157ed84e1cd/' cross_compile_ffmpeg.sh
