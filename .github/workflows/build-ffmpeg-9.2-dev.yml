@@ -39,6 +39,15 @@ jobs:
           sudo apt-get install screenfetch libltdl-dev -y
           screenfetch
 
+      - name: Switch default GCC to 13 (ubuntu-26.04)
+        run: |
+          # 如果在自定义容器中使用，可先取消下一行注释安装 gcc-13
+          sudo apt-get update && sudo apt-get install -y gcc-13 g++-13
+          sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 \
+            --slave /usr/bin/g++ g++ /usr/bin/g++-13
+          sudo update-alternatives --set gcc /usr/bin/gcc-13
+          gcc --version
+
       - name: Setup Build Helper Script
         run: |
           git clone --depth=1 https://github.com/rdp/ffmpeg-windows-build-helpers.git build-helpers
