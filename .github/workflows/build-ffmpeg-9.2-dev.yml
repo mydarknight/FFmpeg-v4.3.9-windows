@@ -48,6 +48,11 @@ jobs:
           sudo update-alternatives --set gcc /usr/bin/gcc-13
           gcc --version
 
+      - name: Setup CMake 3.31 (ubuntu-26.04)
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: "3.31.x"
+
       - name: Setup Build Helper Script
         run: |
           git clone --depth=1 https://github.com/rdp/ffmpeg-windows-build-helpers.git build-helpers
@@ -102,8 +107,6 @@ jobs:
 
       - name: Run Cross-Compilation
         working-directory: build-helpers
-        env:
-          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: |
           # 参数说明：
           # --compiler-flavors=win64          : 目标架构为 Windows 64-bit
