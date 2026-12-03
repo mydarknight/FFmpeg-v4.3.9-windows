@@ -71,7 +71,7 @@ jobs:
           sed -i 's/  build_libaom/  # build_libaom/g' cross_compile_ffmpeg.sh
           # [2-4] 安装 spirv_compiler 和 headers (fruc_vulkan 滤镜需要)
           sudo apt-get update
-          sudo apt-get install glslang-tools glslc -y
+          sudo apt-get install libshaderc-dev glslang-tools glslc -y
           # 注意"."代表任何字符，必须转义，否则也会将"_"替换为"."！
           sed -i 's@Vulkan-Headers\.git@SPIRV-Headers.git@' cross_compile_ffmpeg.sh
           sed -i 's@Vulkan-Headers_git@SPIRV-Headers_git@' cross_compile_ffmpeg.sh
